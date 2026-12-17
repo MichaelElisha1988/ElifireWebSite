@@ -31,7 +31,7 @@ jobs:
       # If the site is ever served from the github.io project subpath
       # (https://michaelelisha1988.github.io/ElifireWebSite/) instead,
       # change this to --base-href /ElifireWebSite/
-      - run: npx ng build --configuration production --base-href /
+      - run: npx ng build --configuration production --base-href /ElifireWebSite/
       # SPA fallback so deep links (e.g. /songs) work on GitHub Pages
       - run: cp docs/index.html docs/404.html
       - uses: actions/configure-pages@v5
