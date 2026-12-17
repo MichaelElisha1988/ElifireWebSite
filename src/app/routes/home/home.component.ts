@@ -38,8 +38,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     { src: 'assets/hero/hero-3.jpg', position: '50% 30%' },
     { src: 'assets/hero/hero-4.jpg', position: '50% 30%' },
     { src: 'assets/hero/hero-5.jpg', position: '50% 30%' },
-    { src: 'assets/hero/hero-6.jpg', position: '50% 35%' },
-    { src: 'assets/hero/hero-7.jpg', position: '50% 30%' },
     { src: 'assets/hero/hero-8.jpg', position: '50% 30%' },
     { src: 'assets/hero/hero-9.jpg', position: '50% 30%' },
     { src: 'assets/hero/hero-10.jpg', position: '50% 30%' },
