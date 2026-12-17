@@ -96,7 +96,7 @@
   overflow: hidden;
   box-sizing: border-box;
   font-family: "Heebo", sans-serif;
-  width: 100vw;
+  width: 100%;
   min-height: min(82vh, 760px);
   display: flex;
   flex-direction: column;
@@ -160,6 +160,7 @@
 }
 
 .translations-teaser {
+  box-sizing: border-box;
   font-family: "Heebo", sans-serif;
   text-align: center;
   width: min(96%, 860px);

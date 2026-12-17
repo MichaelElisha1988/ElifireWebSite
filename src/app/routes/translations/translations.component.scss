@@ -4,8 +4,10 @@
 }
 
 .songs {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
+  box-sizing: border-box;
   padding: 28px 18px 56px;
   font-family: 'Heebo', sans-serif;
   color: #f5ead2;
@@ -37,6 +39,8 @@
 }
 
 .grid {
+  width: 100%;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 22px;
@@ -246,6 +250,12 @@
   }
 }
 
+@media (min-width: 641px) and (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
 @media (max-width: 640px) {
   .songs {
     padding: 20px 14px 44px;
