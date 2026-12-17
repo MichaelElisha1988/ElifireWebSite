@@ -1,84 +1,84 @@
-<section class="translations">
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
+<section class="songs" dir="rtl">
+  <header class="page-head">
+    <h1>תרגומים</h1>
+    <p class="subtitle">קלאסיקות רוסיות שתרגמתי ושרתי בעברית — ואפשר לבקש עוד</p>
+  </header>
+
+  <h2 class="section-title">בקשת תרגום 🎤</h2>
+  <form class="request-card" (ngSubmit)="sendRequest()">
+    <p class="intro">
+      יש שיר רוסי שאתם אוהבים ורוצים לשמוע בעברית? ספרו לי איזה —
+      הבקשות שלכם נכנסות לרשימה, והאהובות ביותר מוקלטות.
+    </p>
+    <label for="reqSong">שם השיר *</label>
+    <input id="reqSong" name="reqSong" [(ngModel)]="reqSong" required
+      placeholder="למשל: Синяя вечность" autocomplete="off" />
+    <label for="reqArtist">אמן מקורי</label>
+    <input id="reqArtist" name="reqArtist" [(ngModel)]="reqArtist"
+      placeholder="מי שר את השיר במקור?" autocomplete="off" />
+    <label for="reqName">השם שלכם (לא חובה)</label>
+    <input id="reqName" name="reqName" [(ngModel)]="reqName"
+      placeholder="כדי שאוכל להקדיש לכם" autocomplete="name" />
+    <label for="reqMessage">מילה נוספת</label>
+    <textarea id="reqMessage" name="reqMessage" [(ngModel)]="reqMessage"
+      placeholder="למה דווקא השיר הזה?"></textarea>
+    <button type="submit" class="send" [disabled]="!reqSong.trim()">
+      שלחו בקשת תרגום ✉️
+    </button>
+    <p class="hint">השליחה פותחת את אפליקציית המייל שלכם עם הבקשה מוכנה</p>
+    @if (submitted) {
+    <p class="thanks">תודה! הבקשה בדרך אליי ❤️</p>
+    }
+  </form>
+
+  <h2 class="section-title">בדרך · בקשות בתהליך</h2>
+  <div class="upcoming-list">
+    @for (item of upcoming; track item.nameSong) {
+    <div class="upcoming-item">
+      <span class="song-name" dir="auto">{{ item.nameSong }}</span>
+      <span class="artist" dir="auto">{{ item.artist }}</span>
+      <span class="status">{{ item.status }}</span>
     </div>
+    }
   </div>
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
-    </div>
+
+  <h2 class="section-title">תרגומים שכבר יצאו</h2>
+  <div class="search-wrap">
+    <input type="search" [(ngModel)]="query" placeholder="חיפוש שיר…"
+      aria-label="חיפוש שיר" />
   </div>
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
-    </div>
+  @if (filtered.length === 0) {
+  <p class="empty">לא נמצא שיר בשם הזה. נסו מילה אחרת — או בקשו אותו למעלה!</p>
+  }
+  <div class="grid">
+    @for (song of filtered; track song.videoId) {
+    <article class="card">
+      <div class="video-wrap">
+        @if (playingId === song.videoId) {
+        <iframe [src]="embedUrl(song) | youtube : 'resourceUrl'"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        } @else {
+        <button type="button" class="facade" (click)="play(song)"
+          [attr.aria-label]="'נגן את ' + song.title">
+          <img [src]="thumb(song)" [alt]="song.title" loading="lazy" />
+          <span class="play-btn" aria-hidden="true">▶</span>
+        </button>
+        }
+      </div>
+      <div class="card-body">
+        <h3>{{ song.title }}</h3>
+        @if (song.note) { <p class="tagline">{{ song.note }}</p> }
+        <div class="card-actions">
+          <a class="action" [href]="'https://www.youtube.com/watch?v=' + song.videoId"
+            target="_blank" rel="noopener">ביוטיוב</a>
+          @if (song.lyricsPdf) {
+          <a class="action" [href]="song.lyricsPdf" target="_blank" rel="noopener">מילות השיר (PDF)</a>
+          }
+        </div>
+      </div>
+    </article>
+    }
   </div>
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
-    </div>
-  </div>
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
-    </div>
-  </div>
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
-    </div>
-  </div>
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
-    </div>
-  </div>
-  <div class="song-lyr">
-    <div class="title">song - song song</div>
-    <div class="options">
-      <div class="download">↓ Download</div>
-      <div class="preview">👁 Priview</div>
-    </div>
-  </div>
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
 </section>

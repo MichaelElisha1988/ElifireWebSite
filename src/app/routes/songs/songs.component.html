@@ -1,106 +1,117 @@
-<section class="songs">
-  <div class="count">
-    <span class="onNow">{{ ActiveIframe + 1 }}</span> /
-    {{ listOfActiveIframe.length }}
-  </div>
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
-  @for (item of listOfIframeId; track $index) {
-  <iframe
-    *ngIf="listOfActiveIframe[$index]"
-    [width]="isMobile ? '360' : '640'"
-    [height]="isMobile ? '180' : '360'"
-    [src]="item[0] | youtube : 'resourceUrl'"
-    id="myFrame"
-    title="YouTube video player"
-    frameborder="1"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen
-  ></iframe>
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
+<section class="songs" dir="rtl">
+  <header class="page-head">
+    <h1>השירים</h1>
+    <p class="subtitle">שירים מקוריים ותרגומים לעברית של קלאסיקות רוסיות</p>
+  </header>
 
-  }
-
-  <div class="selection-section">
-    <button (click)="prev()">prev</button>
-    <button (click)="next()">next</button>
+  <!-- Upcoming singles -->
+  <h2 class="section-title">בקרוב · שלושה סינגלים חדשים</h2>
+  <div class="grid upcoming-grid">
+    @for (single of upcoming; track single.title) {
+    <article class="card upcoming-card">
+      <div class="cover-wrap">
+        <img [src]="single.cover" [alt]="single.title" loading="lazy" />
+        <span class="badge">{{ single.releaseDate }}</span>
+      </div>
+      <div class="card-body">
+        <h3>{{ single.title }}</h3>
+        <p class="tagline">{{ single.tagline }}</p>
+        <span class="soon">בקרוב בכל הפלטפורמות · גם בספוטיפיי 🎧</span>
+      </div>
+    </article>
+    }
   </div>
 
-  <a
-    class="title"
-    (click)="navTo('support-artist')"
-    (click)="navTo('support-artist')"
-    >-Support Artist-</a
-  >
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
-  @for (item of listOfIframeId; track $index) {
-  <iframe
-    *ngIf="listOfActiveIframe[$index] && item[1]"
-    class="pdf-lyrics"
-    [src]="item[1] | youtube : 'resourceUrl'"
-    [width]="isMobile ? '360' : '640'"
-    type="application/pdf"
-    height="600px"
-    loading="lazy"
-    title="PDF-file"
-  ></iframe>
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
-  <a
-    class="download"
-    *ngIf="listOfActiveIframe[$index] && item[1] && isMobile"
-    href="{{ item[1] }}"
-    download="newfilename"
-    >-Download-</a
-  >
+  <!-- Released singles on Spotify -->
+  <h2 class="section-title">כבר בחוץ · האזינו עכשיו</h2>
+  <div class="grid released-grid">
+    @for (single of released; track single.title) {
+    <article class="card released-card">
+      <div class="cover-wrap">
+        <img [src]="single.cover" [alt]="single.title" loading="lazy" />
+      </div>
+      <div class="card-body">
+        <h3>{{ single.title }}</h3>
+        <p class="tagline">{{ single.note }}</p>
+        <div class="card-actions">
+          <a class="action spotify" [href]="single.spotifyUrl" target="_blank" rel="noopener"
+            >🎧 האזינו בספוטיפיי</a
+          >
+          @if (single.youtubeUrl) {
+          <a class="action" [href]="single.youtubeUrl" target="_blank" rel="noopener">ביוטיוב</a>
+          }
+        </div>
+      </div>
+    </article>
+    }
+  </div>
+  <a class="spotify-cta" [href]="spotifyArtistUrl" target="_blank" rel="noopener">
+    🎧 כל השירים בדף האמן בספוטיפיי
+  </a>
+
+  <!-- Existing songs -->
+  <h2 class="section-title">להאזנה ולצפייה</h2>
+  <div class="search-wrap">
+    <input
+      type="search"
+      [(ngModel)]="query"
+      placeholder="חיפוש שיר…"
+      aria-label="חיפוש שיר"
+    />
+  </div>
+
+  @if (filtered.length === 0) {
+  <p class="empty">לא נמצא שיר בשם הזה. נסו מילה אחרת.</p>
   }
+
+  <div class="grid">
+    @for (song of filtered; track song.videoId) {
+    <article class="card">
+      <div class="video-wrap">
+        @if (playingId === song.videoId) {
+        <iframe
+          [src]="embedUrl(song) | youtube : 'resourceUrl'"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+        } @else {
+        <button
+          type="button"
+          class="facade"
+          (click)="play(song)"
+          [attr.aria-label]="'נגן את ' + song.title"
+        >
+          <img [src]="thumb(song)" [alt]="song.title" />
+          <span class="play-btn" aria-hidden="true">▶</span>
+        </button>
+        }
+      </div>
+      <div class="card-body">
+        <h3>{{ song.title }}</h3>
+        @if (song.note) {
+        <p class="tagline">{{ song.note }}</p>
+        }
+        <div class="card-actions">
+          <a
+            class="action"
+            [href]="'https://www.youtube.com/watch?v=' + song.videoId"
+            target="_blank"
+            rel="noopener"
+            >ביוטיוב</a
+          >
+          @if (song.lyricsPdf) {
+          <a class="action" [href]="song.lyricsPdf" target="_blank" rel="noopener"
+            >מילות השיר (PDF)</a
+          >
+          }
+        </div>
+      </div>
+    </article>
+    }
+  </div>
+
   <!-- ElifireAdUnits -->
   <ins
     class="adsbygoogle"
@@ -110,8 +121,9 @@
     data-ad-format="auto"
     data-full-width-responsive="true"
   ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
   <!-- END ElifireAdUnits -->
+
+  <button type="button" class="support" (click)="navTo('support-artist')">
+    תמכו באמן ❤️
+  </button>
 </section>

@@ -87,28 +87,20 @@
     (adsbygoogle = window.adsbygoogle || []).push({});
   </script>
   <!-- END ElifireAdUnits -->
-  <div class="comingUp">
-    <div class="title">-Coming Up Translates-</div>
-    @for (item of translationsSongList; track $index) {
-    <p class="item-comingUp">
-      {{ item.nameSong }} / {{ item.artist }} / {{ item.fromWere }} / status: -
-      <span class="status">{{ item.status }}</span> -
+  <div class="translations-teaser" dir="rtl">
+    <h2>תרגומים מרוסית לעברית 🎤</h2>
+    <p>
+      קלאסיקות רוסיות שתרגמתי ושרתי בעברית — ויש גם מקום לבקש
+      את השיר הבא שאתם רוצים לשמוע.
     </p>
-    }
-    <a class="title" (click)="navTo('support-artist')">-Support Artist-</a>
-
-    <!-- ElifireAdUnits -->
-    <ins
-      class="adsbygoogle"
-      style="display: block"
-      data-ad-client="ca-pub-4086762240008321"
-      data-ad-slot="8523148039"
-      data-ad-format="auto"
-      data-full-width-responsive="true"
-    ></ins>
-    <script>
-      (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-    <!-- END ElifireAdUnits -->
+    <div class="teaser-actions">
+      <button type="button" class="teaser-btn" (click)="navTo('translations')">
+        לכל התרגומים
+      </button>
+      <button type="button" class="teaser-btn outline" (click)="navTo('translations')">
+        בקשת תרגום ✉️
+      </button>
+    </div>
+    <a class="support-link" (click)="navTo('support-artist')">תמכו באמן ❤️</a>
   </div>
 </section>

@@ -1,121 +1,95 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { YoutubePipe } from '../../shared/commponents/pipes/safePipe.pipe';
+import { TRANSLATED_SONGS, TranslatedSong } from '../../data/translations';
+
+type Song = TranslatedSong;
+
+interface UpcomingSingle {
+  title: string;
+  releaseDate: string;
+  cover: string;
+  tagline: string;
+}
 
 @Component({
   selector: 'app-songs',
   standalone: true,
-  imports: [CommonModule, YoutubePipe],
+  imports: [CommonModule, FormsModule, YoutubePipe],
   templateUrl: './songs.component.html',
   styleUrl: './songs.component.scss',
 })
 export class SongsComponent {
   private readonly router = inject(Router);
 
-  navTo(route: string) {
+  readonly upcoming: UpcomingSingle[] = [
+    {
+      title: 'שיר של אבא',
+      releaseDate: '22.12.2026',
+      cover: 'assets/singles/shir-shel-aba.jpg',
+      tagline: 'על הלילות השקטים ליד המיטה של הילדים',
+    },
+    {
+      title: 'אין שתיים כשאנחנו יחד',
+      releaseDate: '29.12.2026',
+      cover: 'assets/singles/ein-shtaim.jpg',
+      tagline: 'על הריצה אליה, כשהעולם כולו שותק',
+    },
+    {
+      title: 'שיר ללא פזמון',
+      releaseDate: '5.1.2027',
+      cover: 'assets/singles/shir-lelo-pizmon.jpg',
+      tagline: 'על אהבה שחיכתה שנים כדי לחזור',
+    },
+  ];
+
+  readonly songs: Song[] = TRANSLATED_SONGS;
+
+  readonly spotifyArtistUrl =
+    'https://open.spotify.com/artist/6B22uFw42ksGhiQfCROy8n';
+
+  /** Singles already out on Spotify. */
+  readonly released = [
+    {
+      title: 'עד שאשבר',
+      cover: 'assets/singles/ad-sheishbar.jpg',
+      note: 'הסינגל שעבר 10,000 צפיות ביוטיוב',
+      spotifyUrl: 'https://open.spotify.com/track/25VqRRaV8U5G3hGu6eXc70',
+      youtubeUrl: 'https://www.youtube.com/watch?v=2kroXbXTkGg',
+    },
+    {
+      title: 'גבולות',
+      cover: 'assets/singles/gvulot.jpg',
+      note: 'סינגל קודם, זמין להאזנה',
+      spotifyUrl: 'https://open.spotify.com/track/0Zk7SBJbBGaC5HRVMDEpGT',
+      youtubeUrl: '',
+    },
+  ];
+
+  query = '';
+  playingId: string | null = null;
+
+  get filtered(): Song[] {
+    const q = this.query.trim();
+    if (!q) return this.songs;
+    return this.songs.filter((s) => s.title.includes(q));
+  }
+
+  thumb(song: Song): string {
+    return `assets/songs/${song.videoId}.jpg`;
+  }
+
+  embedUrl(song: Song): string {
+    return `https://www.youtube.com/embed/${song.videoId}?autoplay=1&rel=0`;
+  }
+
+  play(song: Song): void {
+    this.playingId = song.videoId;
+  }
+
+  navTo(route: string): void {
     this.router.navigate([route]);
-  }
-
-  ActiveIframe: number = 0;
-  isMobile: boolean = false;
-  readonly listOfIframeId: string[][] = [
-    [
-      'https://www.youtube.com/embed/Temse6ZxtRg',
-      'assets/final-translations/סיפורה של האם.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/zq7OFWB9Na8',
-      'assets/final-translations/מאפננת, מכושפת.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/iOFEfpcvahM',
-      'assets/final-translations/יש עיניים לפרחים.pdf',
-    ],
-    ['https://www.youtube.com/embed/rfxMXhknN8U'],
-    [
-      'https://www.youtube.com/embed/BBOc5yn07gk',
-      'assets/final-translations/שיר הקוסם.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/wSNkMoenCAU',
-      'assets/final-translations/זוג יונים.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/MUUmj7hc5Sc',
-      'assets/final-translations/אינני שם.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/Mur0znEB7RQ',
-      'assets/final-translations/אהבת אמת היא כחלום.pdf',
-    ],
-    ['https://www.youtube.com/embed/ueVfEK9AjW4'],
-    ['https://www.youtube.com/embed/zGijUgvL-xM'],
-    [
-      'https://www.youtube.com/embed/wlPb5GbBT4o',
-      'assets/final-translations/כל עוד את איתי.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/nJYz3vegWkc',
-      'assets/final-translations/אופרטה מספר 2.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/p1HPis8eTB4',
-      'assets/final-translations/עוד סופה.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/aZ65DBnD-Ec',
-      'assets/final-translations/מעט חבל.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/Vqsq0HA3Y_w',
-      'assets/final-translations/הד אהבה.pdf',
-    ],
-    [
-      'https://www.youtube.com/embed/2WujK2LcV4I',
-      'assets/final-translations/מאוהב בך עד דמעות.pdf',
-    ],
-  ];
-  listOfActiveIframe: boolean[] = [
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-    false,
-  ];
-
-  constructor() {
-    this.listOfActiveIframe[this.ActiveIframe] = true;
-    this.isMobile = window.innerWidth < 640;
-  }
-
-  next() {
-    this.listOfActiveIframe.fill(false);
-    this.ActiveIframe++;
-    this.ActiveIframe > this.listOfActiveIframe.length - 1
-      ? (this.ActiveIframe = 0)
-      : '';
-
-    this.listOfActiveIframe[this.ActiveIframe] = true;
-  }
-  prev() {
-    this.listOfActiveIframe.fill(false);
-    this.ActiveIframe--;
-    this.ActiveIframe < 0
-      ? (this.ActiveIframe = this.listOfActiveIframe.length - 1)
-      : '';
-
-    this.listOfActiveIframe[this.ActiveIframe] = true;
   }
 }
