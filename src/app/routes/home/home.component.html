@@ -1,9 +1,79 @@
 <section class="home">
-  <div class="pic">
-    <img src="assets/profpic.jpg" alt="" />
+  <div
+    class="hero"
+    dir="rtl"
+    lang="he"
+    (mouseenter)="pauseSlider()"
+    (mouseleave)="resumeSlider()"
+    (touchstart)="pauseSlider()"
+    (touchend)="resumeSlider()"
+  >
+    <div class="hero-slides" aria-hidden="true">
+      @for (slide of heroSlides; track slide.src; let i = $index) {
+      <img
+        class="hero-slide"
+        [class.active]="i === activeSlide"
+        [src]="slide.src"
+        [style.object-position]="slide.position"
+        [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+        alt=""
+      />
+      }
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+    <h1 class="hero-name">מיכאל אליפאייר</h1>
+    <p class="hero-tagline">משורר וזמר · מילים מהחיים, שהופכות לשירים</p>
+    <p class="hero-sub">Michael Elifire — Poet / Singer / Songwriter</p>
+    @if (nextReleaseTitle) {
+    <p class="countdown">
+      ״{{ nextReleaseTitle }}״ יוצא בעוד
+      <span class="countdown-clock">{{ countdown }}</span>
+    </p>
+    } @else {
+    <p class="countdown">{{ countdown }}</p>
+    }
+    </div>
+    <div class="hero-dots" role="tablist" aria-label="תמונות הופעה">
+      @for (slide of heroSlides; track slide.src; let i = $index) {
+      <button
+        type="button"
+        class="hero-dot"
+        [class.active]="i === activeSlide"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'תמונה ' + (i + 1)"
+      ></button>
+      }
+    </div>
   </div>
-  <p class="about">Artist / Singer / Songwriter-translation / Musician /</p>
-  <div class="title">-Michael Elifire-</div>
+
+  <div class="daily-words" dir="rtl" lang="he">
+    <div class="daily-label">מילים של היום</div>
+    <blockquote class="daily-text">״{{ dailyWord.text }}״</blockquote>
+    <div class="daily-source">— {{ dailyWord.source }}</div>
+  </div>
+
+  <div class="new-singles" dir="rtl" lang="he">
+    <div class="title singles-title">שלושה שירים · שלושה שבועות · סיפור אחד</div>
+    <div class="singles-grid">
+      @for (single of newSingles; track single.title) {
+      <article class="single-card">
+        <img [src]="single.cover" [alt]="'עטיפת הסינגל ' + single.title" />
+        <h3>{{ single.title }}</h3>
+        <p class="tagline">{{ single.tagline }}</p>
+        <p class="release-date">{{ single.releaseDate }}</p>
+        <a
+          class="listen-btn"
+          [href]="single.listenUrl"
+          target="_blank"
+          rel="noopener"
+          >בקרוב · עקבו ביוטיוב</a
+        >
+      </article>
+      }
+    </div>
+  </div>
   <!-- ElifireAdUnits -->
   <ins
     class="adsbygoogle"

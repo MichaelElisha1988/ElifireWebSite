@@ -1,5 +1,6 @@
 .home {
-  gap: 100px;
+  gap: 48px;
+  margin-top: 0;
   .pic {
     width: min(90%, 215px);
     height: min(90%, 215px);
@@ -56,4 +57,136 @@
       }
     }
   }
+}
+
+.new-singles {
+  box-sizing: border-box;
+  font-family: "Heebo", sans-serif;
+  width: min(96%, 860px);
+  text-align: center;
+  .singles-title {
+    letter-spacing: 1px;
+    font-weight: 800;
+    font-size: 24px;
+  }
+  .singles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+  .single-card {
+    width: min(80vw, 250px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(59, 42, 24, 0.35);
+      transition: transform 0.3s ease-in-out;
+      &:hover {
+        transform: scale(1.03);
+      }
+    }
+    h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .tagline {
+      font-weight: 300;
+      line-height: 130%;
+      color: #5a4a38;
+    }
+    .release-date {
+      font-weight: 800;
+      color: rgb(214, 154, 44);
+      letter-spacing: 1px;
+      direction: ltr;
+    }
+    .listen-btn {
+      margin-top: 4px;
+      padding: 8px 20px;
+      border: 1px solid rgba(128, 128, 128, 0.669);
+      border-radius: 30px;
+      color: black;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s all ease-in-out;
+      &:hover {
+        border-color: rgb(255, 210, 127);
+        box-shadow: 0 0 15px rgba(255, 210, 127, 0.8);
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: "Heebo", sans-serif;
+  width: 100vw;
+  min-height: min(82vh, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 20px 64px;
+  color: #f5ecd7;
+  background: #171008;
+  box-shadow: 0 18px 44px rgba(23, 16, 8, 0.45);
+  .hero-slides { position: absolute; inset: 0; }
+  .hero-slide {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0; transform: scale(1.02);
+    transition: opacity 1s ease-in-out;
+    pointer-events: none;
+    &.active { opacity: 1; animation: hero-kenburns 4s ease-out forwards; }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,6,3,.38) 0%, rgba(10,6,3,.22) 42%, rgba(10,6,3,.78) 100%),
+      radial-gradient(90% 70% at 50% 58%, rgba(10,6,3,.42), rgba(10,6,3,0) 70%);
+  }
+  .hero-content { position: relative; z-index: 1; text-shadow: 0 2px 18px rgba(0,0,0,.75); }
+  .hero-name { font-size: clamp(42px, 9vw, 76px); font-weight: 800; line-height: 1.08; }
+  .hero-tagline { font-size: clamp(18px, 4vw, 26px); font-weight: 300; margin-top: 14px; color: rgb(255, 224, 160); }
+  .hero-sub { margin-top: 10px; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; opacity: 0.85; direction: ltr; }
+  .countdown { margin-top: 28px; font-size: clamp(17px, 3.6vw, 21px); font-weight: 600; }
+  .countdown-clock { color: rgb(255, 200, 90); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .hero-dots { position: absolute; z-index: 2; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 9px; direction: ltr; }
+  .hero-dot {
+    width: 9px; height: 9px; padding: 0; border-radius: 50%;
+    border: 1px solid rgba(255,224,160,.9); background: rgba(255,255,255,.28);
+    cursor: pointer; transition: all .3s ease;
+    &.active { background: rgb(255,200,90); transform: scale(1.35); }
+  }
+}
+@keyframes hero-kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-slide { transition: none; &.active { animation: none; } }
+}
+@media (max-width: 640px) {
+  .hero { min-height: 74vh; padding: 56px 16px 72px; justify-content: flex-end; }
+}
+.daily-words {
+  box-sizing: border-box;
+  font-family: "Heebo", sans-serif;
+  width: min(92%, 640px);
+  text-align: center;
+  padding: 28px 24px;
+  border: 1px solid rgba(214, 154, 44, 0.45);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf6, #fdf6e3);
+  .daily-label { letter-spacing: 3px; font-size: 13px; font-weight: 800; color: rgb(214, 154, 44); }
+  .daily-text { font-size: clamp(20px, 5vw, 27px); font-weight: 600; line-height: 145%; margin-top: 12px; color: #3d2c1a; }
+  .daily-source { margin-top: 10px; font-weight: 300; color: #7a6a55; }
 }

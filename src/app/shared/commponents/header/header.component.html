@@ -1,11 +1,51 @@
-<section class="header">
-  <ul class="navbar">
-    @for (Route of listOfRoutes; track $index) {
-    <li class="nav-item" (click)="onNav(Route)">
-      <a class="{{ Route.route }}" [ngClass]="Route.isActive ? 'active' : ''">{{
-        Route.title
-      }}</a>
-    </li>
-    }
-  </ul>
-</section>
+<header class="site-header" [class.scrolled]="scrolled" dir="rtl" lang="he">
+  <div class="header-inner">
+    <a class="brand" (click)="onNav(listOfRoutes[0])" aria-label="מיכאל אליפאייר - בית">
+      <span class="brand-name">מיכאל אליפאייר</span>
+      <span class="brand-sub">Michael Elifire</span>
+    </a>
+
+    <button
+      type="button"
+      class="burger"
+      [class.open]="menuOpen"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="תפריט"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" [class.open]="menuOpen" aria-label="ניווט ראשי">
+      <ul class="navbar">
+        @for (item of listOfRoutes; track item.route) {
+        <li class="nav-item">
+          <a [class.active]="item.isActive" (click)="onNav(item)">{{ item.title }}</a>
+        </li>
+        }
+      </ul>
+      <ul class="social-list" aria-label="רשתות חברתיות">
+        <li>
+          <a href="https://www.facebook.com/MichaelElifire" target="_blank" rel="noopener" aria-label="Facebook"
+            ><img src="assets/footer-ico/4.png" alt="Facebook"
+          /></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/mishaelifire" target="_blank" rel="noopener" aria-label="Instagram"
+            ><img src="assets/footer-ico/6.png" alt="Instagram"
+          /></a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@MichaelElifire" target="_blank" rel="noopener" aria-label="YouTube"
+            ><img src="assets/footer-ico/5.png" alt="YouTube"
+          /></a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@michaelelifire" target="_blank" rel="noopener" aria-label="TikTok"
+            ><img src="assets/footer-ico/1.png" alt="TikTok"
+          /></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

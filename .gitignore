@@ -45,3 +45,6 @@ favicon.ico
 /docs/ads.txt
 /docs/CNAME
 /docs/CNAME.txt
+
+# Build output (deployed via GitHub Actions)
+/docs
