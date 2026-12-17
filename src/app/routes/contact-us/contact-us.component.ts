@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Component } from '@angular/core';
 import {
   FormControl,
@@ -11,7 +12,7 @@ import {
 @Component({
   selector: 'app-contact-us',
   standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, CommonModule],
+  imports: [FormsModule, ReactiveFormsModule, CommonModule, RouterLink],
   templateUrl: './contact-us.component.html',
   styleUrl: './contact-us.component.scss',
 })
@@ -28,9 +29,9 @@ export class ContactUsComponent {
     var link =
       'mailto:mishaelifire@gmail.com' +
       '?subject=' +
-      this.contactUsForm.controls.name.value +
+      encodeURIComponent(this.contactUsForm.controls.name.value ?? '') +
       '&body=' +
-      this.contactUsForm.controls.about.value;
+      encodeURIComponent(this.contactUsForm.controls.about.value ?? '');
     window.location.href = link;
   }
 }

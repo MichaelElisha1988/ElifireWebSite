@@ -17,7 +17,7 @@ main {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 50px auto;
+    margin: 0 auto;
   }
 }
 ::-webkit-scrollbar {
@@ -156,3 +156,25 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
 }
+
+/* ===== Michael Elifire — dark cabaret / gold theme ===== */
+:root {
+  --bg: #171008;
+  --bg-2: #241a10;
+  --card: #2e2115;
+  --card-2: #1f150c;
+  --gold: #d69a2c;
+  --gold-light: #ffd98a;
+  --cream: #f5ead2;
+  --muted: #c9b48f;
+  --line: rgba(214, 154, 44, 0.35);
+}
+html { background: var(--bg); }
+body {
+  background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 320px, #120b05 100%);
+  color: var(--cream);
+  font-family: "Heebo", "Quicksand", sans-serif;
+  min-height: 100vh;
+}
+a { color: var(--gold-light); }
+::selection { background: var(--gold); color: #2b2016; }

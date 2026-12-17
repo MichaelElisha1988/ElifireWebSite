@@ -1,26 +1,27 @@
-<section class="contact-us">
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
-  <h1>- contact me -</h1>
+<section class="contact-us" dir="rtl" lang="he">
+  <h1>צור קשר ✉️</h1>
+  <p class="contact-lead">
+    הופעות, שיתופי פעולה, או סתם מילה טובה — כתבו לי כאן,
+    או מצאו אותי ברשתות החברתיות.
+  </p>
+
+  <div class="quick-links">
+    <a href="mailto:mishaelifire@gmail.com">📧 mishaelifire&#64;gmail.com</a>
+    <a routerLink="/translations">🎤 בקשת תרגום שיר</a>
+    <a href="https://www.facebook.com/MichaelElifire" target="_blank" rel="noopener">פייסבוק</a>
+    <a href="https://www.instagram.com/mishaelifire" target="_blank" rel="noopener">אינסטגרם</a>
+    <a href="https://www.youtube.com/@MichaelElifire" target="_blank" rel="noopener">יוטיוב</a>
+    <a href="https://www.tiktok.com/@michaelelifire" target="_blank" rel="noopener">טיקטוק</a>
+  </div>
 
   <form [formGroup]="contactUsForm" (submit)="sendForm($event)">
+    <label for="name">השם שלכם</label>
     <input
-      placeholder="Your Name"
+      placeholder="השם שלכם"
       [formControl]="contactUsForm.controls.name"
       type="text"
       id="name"
-      autocomplete="none"
+      autocomplete="name"
       [ngClass]="
         contactUsForm.controls.name.errors &&
         contactUsForm.controls.name.touched
@@ -28,12 +29,11 @@
           : ''
       "
     />
-
+    <label for="about">ההודעה</label>
     <textarea
-      placeholder="Please Explain What you need..."
+      placeholder="ספרו לי מה אתם צריכים..."
       [formControl]="contactUsForm.controls.about"
-      rows="4"
-      cols="50"
+      rows="5"
       id="about"
       [ngClass]="
         contactUsForm.controls.about.errors &&
@@ -42,41 +42,23 @@
           : ''
       "
     ></textarea>
-
     <button type="submit" [disabled]="contactUsForm.invalid">
-      {{ contactUsForm.invalid ? "Fill the Form" : "Send" }}
+      {{ contactUsForm.invalid ? "מלאו את הטופס" : "שליחה במייל ✉️" }}
     </button>
   </form>
-  <!-- ElifireAdUnits -->
-  <ins
-    class="adsbygoogle"
-    style="display: block"
-    data-ad-client="ca-pub-4086762240008321"
-    data-ad-slot="8523148039"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-  <!-- END ElifireAdUnits -->
-  <div>
+
+  <div class="notes">
     <p>לאחר שתמלאו את הטופס, הדוא"ל ייפתח באופן אוטומטי ויהיה מוכן לשליחה.</p>
-    <br />
     <hr />
-    <p>
+    <p dir="ltr">
       После заполнения формы, электронное письмо откроется автоматически и будет
       готово к отправке.
     </p>
-    <br />
     <hr />
-    <p>
-      After you complete and submit the form, an email will automatically open.
-      This email will be pre-filled with the necessary details, so it will be
-      ready for you to review and send immediately.
+    <p dir="ltr">
+      After you complete and submit the form, an email will automatically open,
+      pre-filled and ready for you to review and send.
     </p>
-    <br />
-    <hr />
   </div>
   <!-- ElifireAdUnits -->
   <ins

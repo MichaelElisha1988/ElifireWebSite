@@ -1,14 +1,24 @@
-section {
-  width: min(80%, 420px);
-  .info {
-    p {
-      margin-top: 20px;
-      text-align: center;
-      letter-spacing: 3px;
-
-      a {
-        color: rgb(255, 136, 0);
-      }
-    }
+:host { display: block; background: linear-gradient(180deg, #241a10, #171008 40%, #120b05); }
+.support-page {
+  font-family: "Heebo", sans-serif; color: #f5ead2; text-align: center;
+  padding: 44px 18px 56px; box-sizing: border-box;
+  h1 { font-size: clamp(32px, 7vw, 48px); font-weight: 800; color: #ffd98a; margin: 0 0 14px; }
+  .support-lead { font-size: clamp(17px, 3vw, 20px); line-height: 1.65; color: #e9dcc0; max-width: 560px; margin: 0 auto 28px; }
+  .paybox-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 60px; padding: 14px 44px; border-radius: 999px;
+    background: linear-gradient(180deg, #e8b34b, #d69a2c); color: #2b2016;
+    font-size: 21px; font-weight: 800; text-decoration: none;
+    box-shadow: 0 10px 28px rgba(214,154,44,.35); transition: all .25s ease;
+    &:hover { filter: brightness(1.08); transform: scale(1.03); }
   }
+  .info {
+    width: min(94%, 620px); margin: 36px auto 0; box-sizing: border-box;
+    background: linear-gradient(180deg, #2e2115, #1f150c);
+    border: 1px solid rgba(214,154,44,.35); border-radius: 20px;
+    box-shadow: 0 8px 26px rgba(0,0,0,.55); padding: 24px 26px;
+    p { font-size: 16px; line-height: 1.65; color: #c9b48f; margin: 0; }
+    hr { border: none; border-top: 1px solid rgba(214,154,44,.3); margin: 18px 0; }
+  }
+  .adsbygoogle { margin-top: 36px; width: min(94%, 620px); }
 }

@@ -1,61 +1,17 @@
 .home {
   gap: 48px;
   margin-top: 0;
-  .pic {
-    width: min(90%, 215px);
-    height: min(90%, 215px);
-    img {
-      border: 1px solid black;
-      filter: grayscale(1);
-      border-radius: 50%;
-      pointer-events: none;
-      width: 100%;
-      margin-top: 40px;
-    }
-  }
-  .about {
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    text-align: center;
-    font-weight: 100;
-  }
+  padding-bottom: 56px;
+  background: linear-gradient(180deg, #171008 0%, #120b05 100%);
+  color: #f5ead2;
+  font-family: "Heebo", sans-serif;
   .title {
-    text-transform: uppercase;
-    letter-spacing: 8px;
-    font-size: 22px;
+    letter-spacing: 1px;
+    font-size: 24px;
     text-align: center;
-    font-weight: 400;
+    font-weight: 800;
     margin-bottom: 20px;
-  }
-  a {
-    &.title {
-      margin-top: 20px;
-      color: black;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-  }
-  .comingUp {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    line-height: 120%;
-
-    .title {
-      margin-bottom: 20px;
-    }
-    .item-comingUp {
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      text-align: center;
-      font-weight: 100;
-      width: min(95%, 460px);
-      .status {
-        color: rgb(255, 210, 127);
-      }
-    }
+    color: #ffd98a;
   }
 }
 
@@ -81,6 +37,12 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
+    background: linear-gradient(180deg, #2e2115, #1f150c);
+    border: 1px solid rgba(214, 154, 44, 0.35);
+    border-radius: 18px;
+    padding: 18px 16px 22px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+    box-sizing: border-box;
     img {
       width: 100%;
       border-radius: 14px;
@@ -98,7 +60,7 @@
     .tagline {
       font-weight: 300;
       line-height: 130%;
-      color: #5a4a38;
+      color: #c9b48f;
     }
     .release-date {
       font-weight: 800;
@@ -107,11 +69,16 @@
       direction: ltr;
     }
     .listen-btn {
-      margin-top: 4px;
-      padding: 8px 20px;
-      border: 1px solid rgba(128, 128, 128, 0.669);
-      border-radius: 30px;
-      color: black;
+      margin-top: 8px;
+      padding: 10px 22px;
+      min-height: 44px;
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid #d69a2c;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e8b34b, #d69a2c);
+      color: #2b2016;
       text-decoration: none;
       font-weight: 600;
       transition: 0.3s all ease-in-out;
@@ -185,10 +152,11 @@
   padding: 28px 24px;
   border: 1px solid rgba(214, 154, 44, 0.45);
   border-radius: 18px;
-  background: linear-gradient(180deg, #fffdf6, #fdf6e3);
+  background: linear-gradient(180deg, #2e2115, #1f150c);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
   .daily-label { letter-spacing: 3px; font-size: 13px; font-weight: 800; color: rgb(214, 154, 44); }
-  .daily-text { font-size: clamp(20px, 5vw, 27px); font-weight: 600; line-height: 145%; margin-top: 12px; color: #3d2c1a; }
-  .daily-source { margin-top: 10px; font-weight: 300; color: #7a6a55; }
+  .daily-text { font-size: clamp(20px, 5vw, 27px); font-weight: 600; line-height: 145%; margin-top: 12px; color: #f5ead2; }
+  .daily-source { margin-top: 10px; font-weight: 300; color: #c9b48f; }
 }
 
 .translations-teaser {

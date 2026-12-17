@@ -1,8 +1,14 @@
-<section>
-  <div class="selecction-lan">
-    <button class="b-rus" (click)="switchLan('rus')">rus</button>
-    <button class="b-heb" (click)="switchLan('heb')">heb</button>
-    <button class="b-eng" (click)="switchLan('eng')">eng</button>
+<section class="about-page" dir="rtl" lang="he">
+  <div class="about-photo">
+    <img src="assets/hero/hero-1.jpg" alt="מיכאל אליפאייר מופיע על במה" />
+    <div class="about-photo-overlay"></div>
+    <h1>אודות מיכאל אליפאייר</h1>
+    <p class="about-tagline">משורר וזמר · מילים מהחיים, שהופכות לשירים</p>
+  </div>
+  <div class="selecction-lan" role="tablist" aria-label="בחירת שפה">
+    <button type="button" [class.active]="current === 'heb'" (click)="switchLan('heb')">עברית</button>
+    <button type="button" [class.active]="current === 'eng'" (click)="switchLan('eng')">English</button>
+    <button type="button" [class.active]="current === 'rus'" (click)="switchLan('rus')">Русский</button>
   </div>
   <div class="about-options">
     <router-outlet />
