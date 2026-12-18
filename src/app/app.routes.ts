@@ -8,6 +8,7 @@ import { EngComponent } from './routes/about/comp/eng/eng.component';
 import { HebComponent } from './routes/about/comp/heb/heb.component';
 import { RusComponent } from './routes/about/comp/rus/rus.component';
 import { ContactUsComponent } from './routes/contact-us/contact-us.component';
+import { BookingComponent } from './routes/booking/booking.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -26,6 +27,10 @@ export const routes: Routes = [
   {
     path: 'support-artist',
     component: SupportArtistComponent,
+  },
+  {
+    path: 'booking',
+    component: BookingComponent,
   },
   {
     path: 'contact-me',

@@ -1,0 +1,63 @@
+<section class="booking" dir="rtl" lang="he">
+  <div class="hero">
+    <img src="assets/hero/hero-1.jpg" alt="מיכאל אליפאייר בהופעת קברט" />
+    <div class="hero-overlay">
+      <h1>הזמנת הופעה</h1>
+      <p class="hero-sub">ערב של שירים, סיפורים ומילים מהחיים</p>
+    </div>
+  </div>
+
+  <p class="intro">
+    אני מיכאל אליפאייר, משורר וזמר מאשקלון. בהופעות שלי נפגשים שירים
+    מקוריים שכתבתי מהחיים עם תרגומים בעברית לקלאסיקות אהובות — הכול
+    בסגנון הקברט, קרוב לקהל ועם הרבה לב. רוצים להביא את הערב הזה
+    אליכם? ספרו לי על האירוע, ונבנה אותו יחד.
+  </p>
+
+  <h2 class="section-title">מה אפשר להזמין</h2>
+  <div class="grid">
+    @for (item of offerings; track item.title) {
+    <article class="card">
+      <div class="card-icon" aria-hidden="true">{{ item.icon }}</div>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text }}</p>
+    </article>
+    }
+  </div>
+
+  <h2 class="section-title">בואו נדבר על ההופעה שלכם</h2>
+  <form class="request-card" (ngSubmit)="send()">
+    <p class="form-intro">
+      מלאו כמה פרטים — ההודעה תיפתח מוכנה לשליחה, ואחזור אליכם עם
+      כל הפרטים.
+    </p>
+    <label for="bkName">השם שלכם</label>
+    <input id="bkName" name="bkName" [(ngModel)]="name"
+      placeholder="איך קוראים לכם?" autocomplete="name" />
+    <label for="bkType">סוג האירוע</label>
+    <input id="bkType" name="bkType" [(ngModel)]="eventType"
+      placeholder="למשל: ערב קברט, יום הולדת, אירוע חברה…" autocomplete="off" />
+    <label for="bkDate">תאריך משוער</label>
+    <input id="bkDate" name="bkDate" [(ngModel)]="date"
+      placeholder="מתי בערך?" autocomplete="off" />
+    <label for="bkMessage">עוד משהו שכדאי שאדע?</label>
+    <textarea id="bkMessage" name="bkMessage" [(ngModel)]="message"
+      placeholder="מקום, קהל, שירים שאתם אוהבים במיוחד…"></textarea>
+
+    @if (hasWhatsapp) {
+    <button type="submit" class="send whatsapp">שליחה בוואטסאפ 💬</button>
+    <a class="alt-action" [href]="mailtoUrl">או שליחה במייל ✉️</a>
+    } @else {
+    <button type="submit" class="send">שליחה במייל ✉️</button>
+    }
+    <p class="hint">השליחה פותחת את האפליקציה שלכם עם ההודעה מוכנה</p>
+    @if (submitted) {
+    <p class="thanks">תודה! ההודעה בדרך אליי ❤️</p>
+    }
+  </form>
+
+  <p class="translations-link">
+    מחפשים שיר מסוים בעברית?
+    <a routerLink="/translations">אפשר גם לבקש תרגום 🎤</a>
+  </p>
+</section>

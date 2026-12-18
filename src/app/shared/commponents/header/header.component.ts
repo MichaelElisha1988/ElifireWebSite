@@ -27,6 +27,7 @@ export class HeaderComponent {
     { title: 'שירים', route: 'songs', isActive: false },
     { title: 'תרגומים', route: 'translations', isActive: false },
     { title: 'אודות', route: 'about', isActive: false },
+    { title: 'הזמנת הופעה', route: 'booking', isActive: false },
     { title: 'תמיכה', route: 'support-artist', isActive: false },
     { title: 'צור קשר', route: 'contact-me', isActive: false },
   ];
