@@ -17,7 +17,7 @@ export const TRANSLATED_SONGS: TranslatedSong[] = [
   { title: 'אינני שם', videoId: 'MUUmj7hc5Sc', lyricsPdf: 'assets/final-translations/אינני שם.pdf' },
   { title: 'אהבת אמת היא כחלום', videoId: 'Mur0znEB7RQ', lyricsPdf: 'assets/final-translations/אהבת אמת היא כחלום.pdf' },
   { title: 'לעולם לא אשכח אותך', videoId: 'ueVfEK9AjW4', note: 'רומנס מתוך ״יונו ואבוס״' },
-  { title: 'אהבה נצחית', videoId: 'zGijUgvL-xM' },
+  { title: 'אהבה נצחית', videoId: 'zGijUgvL-xM', lyricsPdf: 'assets/final-translations/אהבה נצחית.pdf' },
   { title: 'כל עוד את איתי', videoId: 'wlPb5GbBT4o', lyricsPdf: 'assets/final-translations/כל עוד את איתי.pdf' },
   { title: 'אופרטה מספר 2', videoId: 'nJYz3vegWkc', lyricsPdf: 'assets/final-translations/אופרטה מספר 2.pdf' },
   { title: 'עוד סופה', videoId: 'p1HPis8eTB4', lyricsPdf: 'assets/final-translations/עוד סופה.pdf' },
