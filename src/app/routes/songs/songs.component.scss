@@ -177,6 +177,8 @@
   .action {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    white-space: nowrap;
     min-height: 48px;
     padding: 10px 20px;
     border-radius: 999px;
@@ -321,5 +323,26 @@
   &:hover,
   &:focus-visible {
     filter: brightness(1.07);
+  }
+}
+
+@media (max-width: 640px) {
+  .card-actions {
+    flex-direction: column;
+    gap: 8px;
+
+    .action {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      font-size: 15px;
+    }
+  }
+
+  .spotify-cta {
+    min-height: 52px;
+    padding: 12px 18px;
+    font-size: 17px;
+    text-align: center;
   }
 }

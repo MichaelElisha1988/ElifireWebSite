@@ -64,7 +64,7 @@ export class SongsComponent {
       cover: 'assets/singles/gvulot.jpg',
       note: 'סינגל קודם, זמין להאזנה',
       spotifyUrl: 'https://open.spotify.com/track/0Zk7SBJbBGaC5HRVMDEpGT',
-      youtubeUrl: '',
+      youtubeUrl: 'https://www.youtube.com/watch?v=QwaNk2XGb-E',
     },
   ];
 
