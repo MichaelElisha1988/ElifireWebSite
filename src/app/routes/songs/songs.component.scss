@@ -346,3 +346,22 @@
     text-align: center;
   }
 }
+
+.card:has(.chords) { grid-column: 1 / -1; }
+.chords-btn { font-family: inherit; background: none; cursor: pointer; }
+.chords {
+  border-top: 2px solid rgba(214,154,44,.45);
+  background: rgba(0,0,0,.28);
+  padding: 18px 22px 22px;
+  text-align: right;
+}
+.chords-title { color:#ffd98a; font-size:22px; margin:0 0 8px; }
+.chords-meta { color:#c9b48f; font-size:15px; margin:2px 0; line-height:1.6; }
+.chords-heading { color:#e8b34b; font-size:18px; margin:18px 0 6px; }
+.chords-prog { direction:ltr; text-align:right; color:#ffd98a; font-weight:700; font-size:17px; margin:4px 0; letter-spacing:.5px; }
+.chords-line { display:flex; flex-wrap:wrap; column-gap:.45em; row-gap:2px; margin:0 0 10px; font-size:19px; line-height:1.35; }
+.cw { display:inline-flex; flex-direction:column; align-items:flex-start; }
+.cw .ch { direction:ltr; color:#e8b34b; font-weight:800; font-size:15px; line-height:1.25; min-height:1.25em; white-space:nowrap; }
+.cw .wd { white-space:nowrap; }
+.chords-note { color:#c9b48f; font-size:14px; margin-top:16px; }
+@media (max-width:640px){ .chords{padding:14px 16px 18px} .chords-line{font-size:17px} }

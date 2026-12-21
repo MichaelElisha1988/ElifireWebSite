@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { YoutubePipe } from '../../shared/commponents/pipes/safePipe.pipe';
 import { TRANSLATED_SONGS, TranslatedSong } from '../../data/translations';
+import { SONG_CHORDS, ChordLine, ChordWord, SongChords } from '../../data/chords';
 
 type Song = TranslatedSong;
 
@@ -12,6 +13,7 @@ interface UpcomingSingle {
   releaseDate: string;
   cover: string;
   tagline: string;
+  slug?: string;
 }
 
 @Component({
@@ -30,6 +32,7 @@ export class SongsComponent {
       releaseDate: '22.12.2026',
       cover: 'assets/singles/shir-shel-aba.jpg',
       tagline: 'על הלילות השקטים ליד המיטה של הילדים',
+      slug: 'shir-shel-aba',
     },
     {
       title: 'אין שתיים כשאנחנו יחד',
@@ -58,6 +61,7 @@ export class SongsComponent {
       note: 'הסינגל שעבר 10,000 צפיות ביוטיוב',
       spotifyUrl: 'https://open.spotify.com/track/25VqRRaV8U5G3hGu6eXc70',
       youtubeUrl: 'https://www.youtube.com/watch?v=2kroXbXTkGg',
+      slug: 'ad-sheishbar',
     },
     {
       title: 'גבולות',
@@ -65,8 +69,28 @@ export class SongsComponent {
       note: 'סינגל קודם, זמין להאזנה',
       spotifyUrl: 'https://open.spotify.com/track/0Zk7SBJbBGaC5HRVMDEpGT',
       youtubeUrl: 'https://www.youtube.com/watch?v=QwaNk2XGb-E',
+      slug: 'gvulot',
     },
   ];
+
+  openChords: string | null = null;
+
+  chordsFor(slug?: string): SongChords | null {
+    return slug ? SONG_CHORDS[slug] ?? null : null;
+  }
+
+  toggleChords(slug?: string): void {
+    if (!slug) return;
+    this.openChords = this.openChords === slug ? null : slug;
+  }
+
+  progOf(line: ChordLine): string | null {
+    return Array.isArray(line) ? null : line.prog;
+  }
+
+  wordsOf(line: ChordLine): ChordWord[] {
+    return Array.isArray(line) ? line : [];
+  }
 
   query = '';
   playingId: string | null = null;

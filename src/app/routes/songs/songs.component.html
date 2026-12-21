@@ -17,7 +17,13 @@
         <h3>{{ single.title }}</h3>
         <p class="tagline">{{ single.tagline }}</p>
         <span class="soon">בקרוב בכל הפלטפורמות · גם בספוטיפיי 🎧</span>
+        @if (single.slug) {
+        <div class="card-actions"><button type="button" class="action chords-btn" (click)="toggleChords(single.slug)" [attr.aria-expanded]="openChords === single.slug">🎸 אקורדים {{ openChords === single.slug ? '▲' : '▼' }}</button></div>
+        }
       </div>
+      @if (openChords === single.slug) {
+      <ng-container [ngTemplateOutlet]="chordSheet" [ngTemplateOutletContext]="{ $implicit: single.slug }"></ng-container>
+      }
     </article>
     }
   </div>
@@ -40,8 +46,12 @@
           @if (single.youtubeUrl) {
           <a class="action" [href]="single.youtubeUrl" target="_blank" rel="noopener">▶ יוטיוב</a>
           }
+          <button type="button" class="action chords-btn" (click)="toggleChords(single.slug)" [attr.aria-expanded]="openChords === single.slug">🎸 אקורדים {{ openChords === single.slug ? '▲' : '▼' }}</button>
         </div>
       </div>
+      @if (openChords === single.slug) {
+      <ng-container [ngTemplateOutlet]="chordSheet" [ngTemplateOutletContext]="{ $implicit: single.slug }"></ng-container>
+      }
     </article>
     }
   </div>
@@ -127,3 +137,29 @@
     תמכו באמן ❤️
   </button>
 </section>
+
+<ng-template #chordSheet let-slug>
+  @if (chordsFor(slug); as sheet) {
+  <div class="chords" dir="rtl">
+    <h4 class="chords-title">אקורדים · {{ sheet.title }}</h4>
+    @for (m of sheet.meta; track m) {
+    <p class="chords-meta">{{ m }}</p>
+    }
+    @for (section of sheet.sections; track section.heading) {
+    <h5 class="chords-heading">{{ section.heading }}</h5>
+    @for (line of section.lines; track $index) {
+      @if (progOf(line); as prog) {
+      <p class="chords-prog" dir="ltr">{{ prog }}</p>
+      } @else {
+      <p class="chords-line">
+        @for (word of wordsOf(line); track $index) {
+        <span class="cw"><span class="ch" dir="ltr">{{ word.c || '&nbsp;' }}</span><span class="wd">{{ word.w }}</span></span>
+        }
+      </p>
+      }
+    }
+    }
+    <p class="chords-note">מילה עם (?) = שמענו אבל לא בטוחים בנוסח המדויק.</p>
+  </div>
+  }
+</ng-template>
