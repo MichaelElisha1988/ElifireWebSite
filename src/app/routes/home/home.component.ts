@@ -10,6 +10,7 @@ export interface single {
   // TODO(release day): replace with the real streaming link (Spotify/YouTube/Apple)
   // once the single is live; until then it points to the YouTube channel.
   listenUrl: string;
+  released?: boolean;
 }
 
 export interface translation {
@@ -123,7 +124,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       releaseDate: '22.12.2026',
       cover: 'assets/singles/shir-shel-aba.jpg',
       tagline: 'על הלילות השקטים ליד המיטה של הילדים',
-      listenUrl: 'https://www.youtube.com/@MichaelElifire',
+      listenUrl: 'https://www.youtube.com/watch?v=019Vkgeg5lE',
+      released: true,
     },
     {
       title: 'אין שתיים כשאנחנו יחד',

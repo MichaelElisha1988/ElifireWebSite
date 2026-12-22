@@ -28,13 +28,6 @@ export class SongsComponent {
 
   readonly upcoming: UpcomingSingle[] = [
     {
-      title: 'שיר של אבא',
-      releaseDate: '22.12.2026',
-      cover: 'assets/singles/shir-shel-aba.jpg',
-      tagline: 'על הלילות השקטים ליד המיטה של הילדים',
-      slug: 'shir-shel-aba',
-    },
-    {
       title: 'אין שתיים כשאנחנו יחד',
       releaseDate: '29.12.2026',
       cover: 'assets/singles/ein-shtaim.jpg',
@@ -55,6 +48,14 @@ export class SongsComponent {
 
   /** Singles already out on Spotify. */
   readonly released = [
+    {
+      title: 'שיר של אבא',
+      cover: 'assets/singles/shir-shel-aba.jpg',
+      note: 'על הלילות השקטים ליד המיטה של הילדים · יצא 22.12.2026',
+      spotifyUrl: 'https://open.spotify.com/track/7LjPKzGvumHgJ3uUlU31wD',
+      youtubeUrl: 'https://www.youtube.com/watch?v=019Vkgeg5lE',
+      slug: 'shir-shel-aba',
+    },
     {
       title: 'עד שאשבר',
       cover: 'assets/singles/ad-sheishbar.jpg',
