@@ -23,6 +23,7 @@ export const TRANSLATED_SONGS: TranslatedSong[] = [
   { title: 'עוד סופה', videoId: 'p1HPis8eTB4', lyricsPdf: 'assets/final-translations/עוד סופה.pdf' },
   { title: 'מעט חבל', videoId: 'aZ65DBnD-Ec', lyricsPdf: 'assets/final-translations/מעט חבל.pdf' },
   { title: 'הד אהבה', videoId: 'Vqsq0HA3Y_w', lyricsPdf: 'assets/final-translations/הד אהבה.pdf' },
+  { title: 'לה לה פה', videoId: '5XPBFBIQQn4', lyricsPdf: 'assets/final-translations/לה לה פה.pdf' },
   { title: 'מאוהב בך עד דמעות', videoId: '2WujK2LcV4I', lyricsPdf: 'assets/final-translations/מאוהב בך עד דמעות.pdf' },
 ];
 
@@ -34,7 +35,7 @@ export interface UpcomingTranslation {
 }
 
 export const UPCOMING_TRANSLATIONS: UpcomingTranslation[] = [
-  { nameSong: 'Ля-ля-фа', artist: 'Анжелика Варум', status: 'ממתין להקלטה' },
+  { nameSong: 'Ля-ля-фа', artist: 'Анжелика Варум', status: 'הושלם' },
   { nameSong: 'Любовь - волшебная страна', artist: 'Жестокий романс', status: 'ממתין להקלטה' },
   { nameSong: 'Ах этот вечер', artist: 'Максима Дунаевского', status: 'בתרגום · 12%' },
   { nameSong: 'Синяя вечность', artist: 'Магомаев', status: 'בתרגום · 9%' },

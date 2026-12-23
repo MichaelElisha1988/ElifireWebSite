@@ -147,7 +147,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     {
       artist: 'Анжелика Варум',
       fromWere: 'Direct Mail - Contact Me',
-      status: 'waiting to record',
+      status: 'Done',
       nameSong: 'Ля-ля-фа',
     },
     {
